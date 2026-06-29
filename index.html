@@ -22,7 +22,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
-        /* CSS RESET & VARIABLES */
+        /* */
         :root {
             --color-cream: #FBF5EE;
             --color-cream-dark: #F5E6D3;
@@ -508,6 +508,110 @@
             color: var(--color-red);
             margin-bottom: 20px;
             display: block;
+        }
+
+        /* */
+        /* TEASER VIDEO SECTION */
+        .teaser-video {
+            padding: 100px 0;
+            background-color: var(--color-white);
+            position: relative;
+        }
+
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            aspect-ratio: 16 / 9;
+            background-color: var(--color-brown);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Custom Glassmorphic Overlay */
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(78, 42, 21, 0.3) 0%, rgba(78, 42, 21, 0.75) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            z-index: 10;
+        }
+
+        .video-overlay.playing {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .play-btn-circle {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.8rem;
+            transition: var(--transition-fast);
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        /* Pulsing Glow Animation */
+        .play-btn-circle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .video-overlay:hover .play-btn-circle {
+            transform: scale(1.1);
+            background: var(--color-red);
+            border-color: var(--color-red-light);
+        }
+
+        .video-overlay-title {
+            color: var(--color-white);
+            font-family: var(--font-primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
         }
 
         /* GALLERY CAROUSEL/SLIDER */
@@ -1121,6 +1225,7 @@
                 <ul class="nav-menu" id="nav-links">
                     <li><a href="#" class="nav-link">Beranda</a></li>
                     <li><a href="#produk" class="nav-link">Produk</a></li>
+                    <li><a href="#teaser" class="nav-link">Teaser</a></li>
                     <li><a href="#galeri" class="nav-link">Galeri</a></li>
                     <li><a href="#testimoni" class="nav-link">Testimoni</a></li>
                     <li><a href="#kontak" class="nav-link">Kontak</a></li>
@@ -1173,18 +1278,7 @@
             <div class="product-card reveal">
                 <div class="product-grid">
                     <div class="product-gallery">
-                        <!-- Standard high quality chips illustration/graphic -->
-                        <svg class="product-image" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="200" cy="200" r="160" fill="#FBEFDF"/>
-                            <!-- Bowl Elements -->
-                            <path d="M80 180 C80 300, 320 300, 320 180 Z" fill="#4E2A15" stroke="#4E2A15" stroke-width="6"/>
-                            <!-- Premium Chips Mockup inside -->
-                            <ellipse cx="150" cy="160" rx="40" ry="25" fill="#F49C48" stroke="#4E2A15" stroke-width="3" transform="rotate(-10 150 160)"/>
-                            <ellipse cx="240" cy="150" rx="45" ry="28" fill="#F5C065" stroke="#4E2A15" stroke-width="3" transform="rotate(15 240 150)"/>
-                            <ellipse cx="190" cy="175" rx="50" ry="30" fill="#E68A45" stroke="#4E2A15" stroke-width="3"/>
-                            <!-- High End Glare -->
-                            <path d="M90 185 Q200 200 310 185" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.3"/>
-                        </svg>
+                        <img class="product-image" src="./1.png" alt="Crave Bite Premium Snack">
                     </div>
                     
                     <div class="product-info">
@@ -1203,6 +1297,39 @@
                         </a>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- -->
+    <!-- TEASER VIDEO SECTION -->
+    <section class="teaser-video" id="teaser">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Video Clip Crave Bites</span>
+                <h2 class="section-title">Saksikan Kelezatannya</h2>
+            </div>
+
+            <div class="video-container reveal" id="promo-video-card">
+                <!-- Custom play overlay -->
+                <div class="video-overlay" id="video-overlay">
+                    <div class="play-btn-circle">
+                        <!-- Play Triangle SVG -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="transform: translateX(2px);"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </div>
+                    <span class="video-overlay-title">Putar Teaser Crave Bite</span>
+                </div>
+                
+                <!-- 
+                   PENTING UNTUK DEPLOY GITHUB PAGES:
+                   - Anda bisa menyimpan file video promosi di GitHub Anda dengan nama file "promo.mp4" 
+                   - Lalu ganti nilai src dibawah ini menjadi: src="./promo.mp4"
+                   - Untuk saat ini, kami menggunakan stock video kuliner berkualitas tinggi dari CDN tepercaya sebagai demo visual agar langsung dapat dicoba di preview browser.
+                -->
+                <video class="video-player" id="main-video" loop playsinline controls preload="metadata" poster="./1.png">
+                    <source src="1.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung tag video HTML5.
+                </video>
             </div>
         </div>
     </section>
@@ -1400,13 +1527,13 @@
                     <span class="testi-quote">“</span>
                     <div>
                         <div class="testi-stars">★★★★★</div>
-                        <p class="testi-content">"Keripik ter-renyah yang pernah saya coba! Bumbu asinnya merata sempurna dan tidak membuat tenggorokan gatal. Kemasannya juga sangat mewah."</p>
+                        <p class="testi-content">"Crave Bite enak banget! French fries-nya renyah, saus bolognese-nya berasa, dan topping-nya melimpah. Harganya juga pas buat kantong mahasiswa."</p>
                     </div>
                     <div class="testi-user">
                         <div class="testi-avatar">R</div>
                         <div class="testi-info">
-                            <h5>Rian Sanjaya</h5>
-                            <span>Mahasiswa UNPAD</span>
+                            <h5>Galuh</h5>
+                            <span>Mahasiswa UNDIRA</span>
                         </div>
                     </div>
                 </div>
@@ -1416,13 +1543,13 @@
                     <span class="testi-quote">“</span>
                     <div>
                         <div class="testi-stars">★★★★★</div>
-                        <p class="testi-content">"Pesan untuk acara keluarga kemarin. Semuanya langsung habis dalam sekejap! Benar-benar sesuai slogannya, sekali gigit nagihnya nambah."</p>
+                        <p class="testi-content">"Awalnya cuma penasaran, ternyata bikin ketagihan. Kombinasi kentang, keju, sosis, jagung, dan tomatnya pas banget. Recommended!"</p>
                     </div>
                     <div class="testi-user">
                         <div class="testi-avatar">A</div>
                         <div class="testi-info">
-                            <h5>Amelia Putri</h5>
-                            <span>Ibu Rumah Tangga</span>
+                            <h5>Arya</h5>
+                            <span>Mahasiswa UNDIRA</span>
                         </div>
                     </div>
                 </div>
@@ -1432,13 +1559,13 @@
                     <span class="testi-quote">“</span>
                     <div>
                         <div class="testi-stars">★★★★★</div>
-                        <p class="testi-content">"Sangat cocok untuk menemani lembur tugas di kosan. Ukuran pas, renyah mantap, dan pengirimannya sangat cepat menggunakan proteksi bubble wrap."</p>
+                        <p class="testi-content">"Yang paling suka itu saus bolognese-nya, beda dari french fries biasa. Worth it banget dengan harga Rp15.000."</p>
                     </div>
                     <div class="testi-user">
                         <div class="testi-avatar">F</div>
                         <div class="testi-info">
-                            <h5>Faisal Rahman</h5>
-                            <span>UI/UX Designer</span>
+                            <h5>Putri</h5>
+                            <span>Mahasiswa UNDIRA</span>
                         </div>
                     </div>
                 </div>
@@ -1521,6 +1648,7 @@
         </div>
     </footer>
 
+    <!-- -->
     <script>
         // MOBILE HAMBURGER MENU
         const hamburger = document.getElementById('hamburger-menu');
@@ -1578,36 +1706,18 @@
             revealOnScrollObserver.observe(element);
         });
 
-        // FAQ ACCORDION ANIMATION
-        const faqItems = document.querySelectorAll('.faq-item');
+        // CUSTOM PLAY OVERLAY FOR THE TEASER VIDEO
+        const videoOverlay = document.getElementById('video-overlay');
+        const mainVideo = document.getElementById('main-video');
 
-        faqItems.forEach(item => {
-            const trigger = item.querySelector('.faq-trigger');
-            const content = item.querySelector('.faq-content');
+        videoOverlay.addEventListener('click', () => {
+            videoOverlay.classList.add('playing');
+            mainVideo.play();
+        });
 
-            if (trigger && content) {
-                trigger.addEventListener('click', () => {
-                    const isActive = item.classList.contains('active');
-
-                    // Close all other open FAQ items
-                    faqItems.forEach(otherItem => {
-                        if (otherItem !== item) {
-                            otherItem.classList.remove('active');
-                            const otherContent = otherItem.querySelector('.faq-content');
-                            if (otherContent) otherContent.style.maxHeight = null;
-                        }
-                    });
-
-                    // Toggle current FAQ
-                    if (isActive) {
-                        item.classList.remove('active');
-                        content.style.maxHeight = null;
-                    } else {
-                        item.classList.add('active');
-                        content.style.maxHeight = content.scrollHeight + 'px';
-                    }
-                });
-            }
+        // If user pauses the video via default player controls, show overlay back (optional)
+        mainVideo.addEventListener('pause', () => {
+            videoOverlay.classList.remove('playing');
         });
 
         // GALLERY CAROUSEL / SLIDER BAR SYSTEM
@@ -1693,7 +1803,7 @@
             moveSlider();
         });
 
-        // Initialize
+        // Initialize Slider
         updateDots();
         moveSlider();
 
@@ -1731,7 +1841,6 @@
             track.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
             
             const diffX = currentX - startX;
-            const itemWidth = items[0].getBoundingClientRect().width;
             
             // Threshold to trigger page change
             if (Math.abs(diffX) > 50) {
@@ -1792,4 +1901,4 @@
         });
     </script>
 </body>
-</html> 
+</html>
