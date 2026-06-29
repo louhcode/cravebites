@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Crave Bite - Sekali Gigit, Nagihnya Nambah!">
     <meta property="og:description" content="Keripik premium renyah lezat dengan bahan alami pilihan. Nikmati sensasi gurih di setiap gigitan.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:image" content="./1.png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,6 +190,8 @@
         .logo-svg {
             width: 45px;
             height: 45px;
+            object-fit: cover;
+            border-radius: 50%;
         }
 
         .logo-text {
@@ -356,6 +358,7 @@
             justify-content: center;
             align-items: center;
             z-index: 1;
+            width: 100%;
         }
 
         .hero-image-bg {
@@ -375,8 +378,15 @@
             width: 100%;
             max-width: 450px;
             height: auto;
+            display: block;
+            border-radius: var(--border-radius);
             filter: drop-shadow(0 20px 40px rgba(78, 42, 21, 0.15));
             animation: float 6s ease-in-out infinite;
+            /* Mobile GPU Hardware Acceleration */
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+            will-change: transform;
         }
 
         @keyframes float {
@@ -408,118 +418,6 @@
         .section-title {
             font-size: 2.5rem;
             color: var(--color-brown);
-        }
-
-        /* TENTANG KAMI */
-        .about {
-            padding: 120px 0;
-            background-color: var(--color-white);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.1fr;
-            gap: 64px;
-            align-items: center;
-        }
-
-        .about-image-wrapper {
-            position: relative;
-        }
-
-        .about-image {
-            width: 100%;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-premium);
-        }
-
-        .about-card-floating {
-            position: absolute;
-            bottom: -30px;
-            right: -30px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 24px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow-hover);
-            max-width: 250px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .about-card-icon {
-            background-color: var(--color-red-light);
-            color: var(--color-red);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-
-        .about-card-text {
-            font-family: var(--font-primary);
-            font-weight: 700;
-            color: var(--color-brown);
-            font-size: 0.95rem;
-        }
-
-        .about-card-text span {
-            display: block;
-            font-family: var(--font-secondary);
-            font-weight: 400;
-            font-size: 0.8rem;
-            color: var(--color-text-muted);
-            margin-top: 2px;
-        }
-
-        .about-subtitle {
-            font-size: 1.8rem;
-            color: var(--color-brown);
-            margin-bottom: 20px;
-        }
-
-        .about-text {
-            margin-bottom: 24px;
-        }
-
-        .about-features {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .about-feature-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .about-feature-check {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background-color: var(--color-orange-light);
-            color: var(--color-orange);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 0.8rem;
-        }
-
-        .about-feature-name {
-            font-family: var(--font-primary);
-            font-weight: 600;
-            color: var(--color-brown);
-            font-size: 0.9rem;
         }
 
         /* PRODUK KAMI */
@@ -612,134 +510,86 @@
             display: block;
         }
 
-        .product-desc {
-            margin-bottom: 28px;
-            border-bottom: 1px solid var(--color-cream-dark);
-            padding-bottom: 24px;
-        }
-
-        .product-info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-bottom: 32px;
-        }
-
-        .info-item {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .info-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--color-text-muted);
-        }
-
-        .info-value {
-            font-family: var(--font-primary);
-            font-weight: 600;
-            color: var(--color-brown);
-            font-size: 0.95rem;
-        }
-
-        /* KEUNGGULAN */
-        .features {
-            padding: 120px 0;
-            background-color: var(--color-cream);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-        }
-
-        .feature-card {
-            background-color: var(--color-white);
-            border-radius: var(--border-radius);
-            padding: 40px;
-            box-shadow: var(--shadow-premium);
-            transition: var(--transition-smooth);
-            border: 1px solid rgba(78, 42, 21, 0.02);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .feature-icon-box {
-            width: 60px;
-            height: 60px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition-fast);
-        }
-
-        .feature-card:nth-child(1) .feature-icon-box { background-color: var(--color-orange-light); color: var(--color-orange); }
-        .feature-card:nth-child(2) .feature-icon-box { background-color: var(--color-red-light); color: var(--color-red); }
-        .feature-card:nth-child(3) .feature-icon-box { background-color: #E0F2F1; color: #00695C; }
-        .feature-card:nth-child(4) .feature-icon-box { background-color: #E8EAF6; color: #283593; }
-        .feature-card:nth-child(5) .feature-icon-box { background-color: #FFF3E0; color: #EF6C00; }
-        .feature-card:nth-child(6) .feature-icon-box { background-color: #F3E5F5; color: #6A1B9A; }
-
-        .feature-title {
-            font-size: 1.25rem;
-            color: var(--color-brown);
-        }
-
-        /* GALERI */
+        /* GALLERY CAROUSEL/SLIDER */
         .gallery {
             padding: 120px 0;
             background-color: var(--color-white);
+            overflow: hidden;
         }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
+        .gallery-container-relative {
+            position: relative;
+            width: 100%;
+            padding: 0 40px; /* Space for slider buttons */
+        }
+
+        .gallery-viewport {
+            overflow: hidden;
+            width: 100%;
+            border-radius: var(--border-radius);
+            cursor: grab;
+        }
+
+        .gallery-viewport:active {
+            cursor: grabbing;
+        }
+
+        .gallery-slider-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
         }
 
         .gallery-item {
+            flex: 0 0 100%; /* Default mobile view */
             position: relative;
+            padding: 0 12px;
+            box-sizing: border-box;
             border-radius: var(--border-radius);
             overflow: hidden;
-            aspect-ratio: 1 / 1;
-            cursor: pointer;
-            box-shadow: var(--shadow-premium);
+            aspect-ratio: 4 / 3;
+            user-select: none;
+        }
+
+        @media (min-width: 640px) {
+            .gallery-item {
+                flex: 0 0 50%; /* Tablet view: 2 items */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-item {
+                flex: 0 0 33.333%; /* Desktop view: 3 items */
+            }
         }
 
         .gallery-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: var(--border-radius);
             transition: var(--transition-smooth);
+            pointer-events: none; /* Avoid blocking drag gestures */
         }
 
         .gallery-overlay {
             position: absolute;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            left: 12px;
+            right: 12px;
+            bottom: 0;
+            border-radius: var(--border-radius);
             background: linear-gradient(180deg, rgba(78, 42, 21, 0) 40%, rgba(78, 42, 21, 0.8) 100%);
             display: flex;
             align-items: flex-end;
             padding: 24px;
             opacity: 0;
             transition: var(--transition-fast);
+            pointer-events: none;
         }
 
         .gallery-item:hover .gallery-img {
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
 
         .gallery-item:hover .gallery-overlay {
@@ -752,9 +602,62 @@
             margin-bottom: 4px;
         }
 
-        .gallery-info p {
-            color: var(--color-cream-dark);
-            font-size: 0.85rem;
+        /* Navigation Buttons */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--color-white);
+            border: 1px solid var(--color-cream-dark);
+            box-shadow: var(--shadow-premium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition-fast);
+            color: var(--color-brown);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--color-red);
+            color: var(--color-white);
+            border-color: var(--color-red);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn-prev {
+            left: 0;
+        }
+
+        .slider-btn-next {
+            right: 0;
+        }
+
+        /* Dots Pagination */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--color-cream-dark);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .dot.active {
+            background-color: var(--color-red);
+            width: 24px;
+            border-radius: 5px;
         }
 
         /* LIGHTBOX */
@@ -897,86 +800,6 @@
         .testi-info span {
             font-size: 0.8rem;
             color: var(--color-text-muted);
-        }
-
-        /* FAQ */
-        .faq {
-            padding: 120px 0;
-            background-color: var(--color-white);
-        }
-
-        .faq-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .faq-item {
-            border: 1.5px solid var(--color-cream-dark);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: var(--transition-fast);
-        }
-
-        .faq-item:hover {
-            border-color: var(--color-orange);
-        }
-
-        .faq-trigger {
-            width: 100%;
-            background: none;
-            border: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px;
-            text-align: left;
-            cursor: pointer;
-            outline: none;
-        }
-
-        .faq-question {
-            font-family: var(--font-primary);
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--color-brown);
-        }
-
-        .faq-icon {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background-color: var(--color-cream);
-            color: var(--color-brown);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            transition: var(--transition-fast);
-        }
-
-        .faq-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .faq-inner {
-            padding: 0 24px 24px 24px;
-        }
-
-        /* Active FAQ State */
-        .faq-item.active {
-            border-color: var(--color-orange);
-            background-color: var(--color-cream);
-        }
-
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-            background-color: var(--color-orange);
-            color: var(--color-white);
         }
 
         /* KONTAK */
@@ -1134,19 +957,13 @@
             margin-bottom: 24px;
         }
 
-        .footer-links-title {
-            font-family: var(--font-primary);
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--color-white);
-            margin-bottom: 20px;
-        }
-
-        .footer-links {
-            list-style: none;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+        .footer-links-wrapper {
+            ul.footer-links {
+                list-style: none;
+                display: flex;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
         }
 
         .footer-link {
@@ -1174,33 +991,22 @@
             opacity: 0.8;
         }
 
-        /* CHECKERBOARD DECORATION */
-        .checkerboard-decor {
-            display: flex;
-            width: 100%;
-            height: 12px;
-            background-color: var(--color-white);
-            overflow: hidden;
-        }
-
-        .checkerboard-decor span {
-            flex: 1;
-            height: 100%;
-        }
-
-        .checkerboard-decor span:nth-child(even) {
-            background-color: var(--color-red);
-        }
-
         /* RESPONSIVE DESIGN */
         @media (max-width: 1024px) {
             .hero-title {
                 font-size: 2.8rem;
             }
-            .hero-grid, .about-grid, .product-grid, .contact-box {
+            .hero-grid, .product-grid, .contact-box {
                 gap: 32px;
             }
-            .features-grid, .gallery-grid, .testi-grid {
+            .gallery-container-relative {
+                padding: 0 20px;
+            }
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+            }
+            .testi-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
@@ -1253,20 +1059,15 @@
                 order: -1;
             }
 
-            .about-grid, .product-grid, .contact-box {
+            .product-grid, .contact-box {
                 grid-template-columns: 1fr;
-            }
-
-            .about-image-wrapper {
-                max-width: 450px;
-                margin: 0 auto;
             }
 
             .product-gallery {
                 order: -1;
             }
 
-            .gallery-grid, .testi-grid {
+            .testi-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1293,9 +1094,6 @@
             .section-title {
                 font-size: 2rem;
             }
-            .about-features {
-                grid-template-columns: 1fr;
-            }
             .product-name {
                 font-size: 2.2rem;
             }
@@ -1314,23 +1112,14 @@
     <header id="main-header">
         <div class="container nav-wrapper">
             <a href="#" class="logo-wrapper">
-                <!-- SVG Recreation of Crave Bite Logo Elements -->
-                <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="45" fill="#FBEFDF"/>
-                    <path d="M20 50 C20 30, 80 30, 80 50 C80 65, 20 65, 20 50 Z" fill="#4E2A15"/>
-                    <ellipse cx="45" cy="45" rx="15" ry="10" fill="#E68A45"/>
-                    <ellipse cx="58" cy="48" rx="12" ry="8" fill="#E68A45"/>
-                    <circle cx="35" cy="42" r="3" fill="#FFE0B2"/>
-                    <circle cx="52" cy="46" r="2.5" fill="#FFE0B2"/>
-                    <path d="M 25 75 Q 50 85 75 75" stroke="#C93D2B" stroke-width="4" stroke-linecap="round" fill="none"/>
-                </svg>
+                <!-- Local Logo Image Link -->
+                <img class="logo-svg" src="./1.png" alt="Logo Crave Bite">
                 <div class="logo-text">CRAVE <span>BITE</span></div>
             </a>
             
             <nav>
                 <ul class="nav-menu" id="nav-links">
                     <li><a href="#" class="nav-link">Beranda</a></li>
-                    <li><a href="#tentang" class="nav-link">Tentang</a></li>
                     <li><a href="#produk" class="nav-link">Produk</a></li>
                     <li><a href="#galeri" class="nav-link">Galeri</a></li>
                     <li><a href="#testimoni" class="nav-link">Testimoni</a></li>
@@ -1354,10 +1143,10 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                     Premium Snack Brand
                 </div>
-                <h1 class="hero-title">CRUZZY<br><span>Crave Bite</span></h1>
+                <h1 class="hero-title"><span>Crave Bite</span></h1>
                 <div class="hero-tagline">"Sekali Gigit, Nagihnya Nambah!!"</div>
                 <p class="hero-description">
-                    Nikmati kelezatan tiada tara dari keripik pisang dan kentang premium pilihan. Dibuat dengan resep rahasia yang menghasilkan tekstur renyah sempurna, berbalut bumbu istimewa yang akan memanjakan lidah Anda.
+                     Crave Bite adalah brand camilan yang menghadirkan inovasi french fries dengan cita rasa premium melalui perpaduan saus bolognese spesial dan topping melimpah, seperti jagung manis, tomat segar, keju parut, serta sosis. Mengutamakan kualitas bahan dan penyajian yang higienis, Crave Bite hadir sebagai pilihan camilan praktis yang lezat untuk berbagai suasana. Dengan konsep modern dan cita rasa yang menggugah selera, Crave Bite siap menjadi favorit bagi semua kalangan, mulai dari pelajar, mahasiswa, pekerja, hingga keluarga. Sekali Gigit, Nagihnya Nambah!
                 </p>
                 <div class="hero-actions">
                     <a href="#produk" class="btn btn-primary">Lihat Produk</a>
@@ -1367,106 +1156,8 @@
             
             <div class="hero-visual">
                 <div class="hero-image-bg"></div>
-                <!-- Premium Custom Illustration for Product -->
-                <svg class="hero-image" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Background Glow Circles -->
-                    <circle cx="250" cy="250" r="180" fill="#F49C48" fill-opacity="0.1"/>
-                    <circle cx="250" cy="250" r="140" fill="#C93D2B" fill-opacity="0.05"/>
-                    <!-- Sparks & Stars -->
-                    <path d="M120 150 L125 155 M125 150 L120 155" stroke="#F49C48" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M380 120 L385 125 M385 120 L380 125" stroke="#C93D2B" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M100 320 L108 328 M108 320 L100 328" stroke="#E68A45" stroke-width="3" stroke-linecap="round"/>
-                    
-                    <!-- Decorative Large Chip Floating Behind -->
-                    <g transform="matrix(0.866, 0.5, -0.5, 0.866, 320, 100)">
-                        <ellipse cx="50" cy="30" rx="40" ry="25" fill="#F49C48" stroke="#4E2A15" stroke-width="4"/>
-                        <circle cx="30" cy="25" r="2" fill="#4E2A15" opacity="0.3"/>
-                        <circle cx="50" cy="35" r="2.5" fill="#4E2A15" opacity="0.3"/>
-                        <circle cx="60" cy="20" r="2" fill="#4E2A15" opacity="0.3"/>
-                    </g>
-
-                    <!-- The Main Bowl -->
-                    <g transform="translate(50, 130)">
-                        <!-- Bowl shadow -->
-                        <ellipse cx="200" cy="220" rx="160" ry="40" fill="#4E2A15" fill-opacity="0.15"/>
-                        <!-- Chips Inside Bowl -->
-                        <g id="chips-inside">
-                            <!-- Chip 1 -->
-                            <ellipse cx="140" cy="110" rx="45" ry="30" fill="#F49C48" stroke="#4E2A15" stroke-width="4" transform="rotate(-15 140 110)"/>
-                            <!-- Chip 2 -->
-                            <ellipse cx="260" cy="100" rx="50" ry="32" fill="#E68A45" stroke="#4E2A15" stroke-width="4" transform="rotate(20 260 100)"/>
-                            <!-- Chip 3 -->
-                            <ellipse cx="200" cy="120" rx="55" ry="35" fill="#F5C065" stroke="#4E2A15" stroke-width="4"/>
-                            <!-- Chip Details -->
-                            <circle cx="180" cy="110" r="2" fill="#4E2A15" opacity="0.4"/>
-                            <circle cx="210" cy="130" r="2" fill="#4E2A15" opacity="0.4"/>
-                            <circle cx="220" cy="115" r="2.5" fill="#4E2A15" opacity="0.4"/>
-                            <circle cx="150" cy="115" r="2" fill="#4E2A15" opacity="0.4"/>
-                            <circle cx="250" cy="105" r="2" fill="#4E2A15" opacity="0.4"/>
-                        </g>
-                        <!-- Actual Bowl Graphic -->
-                        <path d="M60 120 C60 220, 340 220, 340 120 Z" fill="#4E2A15" stroke="#4E2A15" stroke-width="8" stroke-linejoin="round"/>
-                        <!-- Bowl Inner Layer -->
-                        <path d="M70 125 C70 210, 330 210, 330 125 Z" fill="#5D341C"/>
-                        <!-- Bowl Highlight Rim -->
-                        <path d="M62 120 Q200 135 338 120" stroke="#FBEFDF" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.4"/>
-                    </g>
-
-                    <!-- Floating Chip in Front -->
-                    <g transform="matrix(0.965, -0.258, 0.258, 0.965, 230, 330)">
-                        <ellipse cx="50" cy="30" rx="45" ry="28" fill="#F5C065" stroke="#4E2A15" stroke-width="4"/>
-                        <circle cx="35" cy="25" r="2" fill="#4E2A15" opacity="0.3"/>
-                        <circle cx="55" cy="35" r="2.5" fill="#4E2A15" opacity="0.3"/>
-                        <circle cx="65" cy="20" r="2" fill="#4E2A15" opacity="0.3"/>
-                    </g>
-                </svg>
-            </div>
-        </div>
-    </section>
-
-    <!-- TENTANG CRAVE BITE -->
-    <section class="about id-reveal" id="tentang">
-        <div class="container about-grid reveal">
-            <div class="about-image-wrapper">
-                <!-- Using premium food image placeholder -->
-                <img src="https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80" alt="Crave Bite Premium Snack" class="about-image">
-                <div class="about-card-floating">
-                    <div class="about-card-icon">✓</div>
-                    <div class="about-card-text">
-                        100% Organik
-                        <span>Bahan mentah langsung dari petani lokal terbaik</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="about-content">
-                <span class="section-tag">Siapa Kami</span>
-                <h2 class="about-subtitle">Inspirasi Rasa Nusantara dengan Sentuhan Modern</h2>
-                <p class="about-text">
-                    Crave Bite lahir dari dedikasi tinggi untuk menghadirkan camilan berkualitas terbaik yang bisa dinikmati oleh siapa saja, kapan saja, dan di mana saja. Kami memadukan cita rasa lokal otentik dengan proses pembuatan berstandar internasional.
-                </p>
-                <p class="about-text" style="margin-bottom: 32px;">
-                    Setiap gigitan dipastikan memberikan kegaringan yang luar biasa. Kami memilih hanya bahan baku organik berkualitas tanpa menggunakan pengawet buatan demi menjaga kepuasan Anda.
-                </p>
-                
-                <div class="about-features">
-                    <div class="about-feature-item">
-                        <div class="about-feature-check">✓</div>
-                        <span class="about-feature-name">Bahan Pilihan Terbaik</span>
-                    </div>
-                    <div class="about-feature-item">
-                        <div class="about-feature-check">✓</div>
-                        <span class="about-feature-name">Sempurna Segala Usia</span>
-                    </div>
-                    <div class="about-feature-item">
-                        <div class="about-feature-check">✓</div>
-                        <span class="about-feature-name">Tanpa Pengawet</span>
-                    </div>
-                    <div class="about-feature-item">
-                        <div class="about-feature-check">✓</div>
-                        <span class="about-feature-name">Rasa Gurih Alami</span>
-                    </div>
-                </div>
+                <!-- Local Hero Image Link -->
+                <img class="hero-image" src="./1.png" alt="Crave Bite Premium Snack">
             </div>
         </div>
     </section>
@@ -1506,29 +1197,6 @@
                         <h3 class="product-name">Crave Bite Premium</h3>
                         <span class="product-price">Rp 15.000 <span style="font-size: 1rem; color: var(--color-text-muted); font-weight: normal;">/ pcs</span></span>
                         
-                        <!-- <p class="product-desc">
-                            Varian andalan kami, menawarkan irisan keripik renyah terbaik dengan paduan bumbu asin gurih yang seimbang. Setiap kemasan diproduksi secara higienis harian demi mempertahankan kualitas kerenyahan optimal saat tiba di tangan Anda.
-                        </p>
-                        
-                        <div class="product-info-grid">
-                            <div class="info-item">
-                                <span class="info-label">Komposisi</span>
-                                <span class="info-value">Pisang Pilihan, Kentang, Garam Alami, Minyak Kelapa Organik, Rempah Pilihan</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Berat Bersih</span>
-                                <span class="info-value">150 Gram</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Informasi Penyajian</span>
-                                <span class="info-value">Simpan di wadah tertutup rapat setelah dibuka agar tetap renyah maksimal</span>
-                            </div>
-                            <div class="info-item">
-                                <span class="info-label">Masa Kedaluwarsa</span>
-                                <span class="info-value">3 Bulan (Tanpa Pengawet)</span>
-                            </div>
-                        </div> -->
-                        
                         <a href="https://wa.me/6282217866725" target="_blank" class="btn btn-primary" style="gap: 10px;">
                             <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.263 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.858.002-2.634-1.013-5.11-2.861-6.961C16.628 1.976 14.155.96 11.538.96c-5.438 0-9.861 4.423-9.865 9.862-.001 1.77.48 3.49 1.393 5.01l-.986 3.604 3.696-.97c1.517.828 3.19 1.264 4.871 1.264zm11.03-7.877c-.32-.16-1.89-.93-2.185-1.038-.295-.107-.51-.16-.723.16-.213.32-.823 1.038-1.008 1.253-.185.215-.37.24-.69.08-1.116-.558-1.884-.984-2.625-2.253-.195-.334.195-.31.558-1.03.06-.12.03-.23-.015-.32-.045-.09-.41-1.01-.56-1.38-.15-.36-.3-.31-.41-.315-.11-.005-.23-.005-.35-.005-.12 0-.32.045-.49.23-.17.185-.648.63-.648 1.538 0 .907.66 1.785.75 1.91.09.125 1.3 1.984 3.148 2.782.44.19.782.304 1.05.39.442.14.843.12 1.16.073.355-.053 1.09-.446 1.243-.853.153-.408.153-.757.108-.83-.045-.072-.16-.118-.48-.278z"/></svg>
                             Pesan Sekarang via WhatsApp
@@ -1539,8 +1207,7 @@
         </div>
     </section>
 
-
-    <!-- GALERI DOKUMENTASI -->
+    <!-- GALERI DOKUMENTASI (CAROUSEL / SLIDER BAR) -->
     <section class="gallery" id="galeri">
         <div class="container">
             <div class="section-header reveal">
@@ -1548,135 +1215,164 @@
                 <h2 class="section-title">Dokumentasi Kami</h2>
             </div>
             
-            <div class="gallery-grid reveal">
-                <!-- Grid Item 1 -->
-                
-                <div class="gallery-item" data-image="2.jpeg" data-caption="Irisan Tipis Presisi Tinggi">
-                    <img src="2.jpeg" alt="Close up makanan" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
+            <div class="gallery-container-relative reveal">
+                <!-- Navigation Buttons -->
+                <button class="slider-btn slider-btn-prev" id="slider-prev" aria-label="Sebelumnya">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button class="slider-btn slider-btn-next" id="slider-next" aria-label="Selanjutnya">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+
+                <!-- Carousel Viewport -->
+                <div class="gallery-viewport" id="gallery-viewport">
+                    <div class="gallery-slider-track" id="gallery-track">
+                        
+                        <!-- Slide Item 1 -->
+                        <div class="gallery-item" data-image="./2.jpeg" data-caption="Aktivitas Penjualan & Pelayanan Pelanggan">
+                            <img src="./2.jpeg" alt="Aktivitas Penjualan" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                
-                                <div class="gallery-item" data-image="3.jpeg" data-caption="Proses Pengolahan Higienis Standar Tinggi">
-                    <img src="3.jpeg" alt="Proses Pembuatan" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
+                        
+                        <!-- Slide Item 2 -->
+                        <div class="gallery-item" data-image="./3.jpeg" data-caption="Proses Pengolahan Higienis Standar Tinggi">
+                            <img src="./3.jpeg" alt="Proses Pembuatan" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Proses Pembuatan</h4>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                
-                                <div class="gallery-item" data-image="4.jpeg" data-caption="Pengemasan Rapat Kedap Udara">
-                    <img src="4.jpeg" alt="Pengemasan Premium" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
+                        
+                        <!-- Slide Item 3 -->
+                        <div class="gallery-item" data-image="./4.jpeg" data-caption="Pengemasan Rapat Kedap Udara Premium">
+                            <img src="./4.jpeg" alt="Pengemasan Premium" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Pengemasan Premium</h4>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                
-                                <div class="gallery-item" data-image="5.jpeg" data-caption="Saran Penyajian Estetis Untuk Keluarga">
-                    <img src="5.jpeg" alt="Sajian Menarik" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
+                        
+                        <!-- Slide Item 4 -->
+                        <div class="gallery-item" data-image="./5.jpeg" data-caption="Saran Penyajian Estetis Untuk Keluarga">
+                            <img src="./5.jpeg" alt="Sajian Menarik" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Saran Penyajian</h4>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                
-                                <div class="gallery-item" data-image="6.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="6.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
+                        
+                        <!-- Slide Item 5 -->
+                        <div class="gallery-item" data-image="./6.jpeg" data-caption="Cita Rasa Nikmat yang Disukai Pelanggan">
+                            <img src="./6.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
                         </div>
+
+                        <!-- Slide Item 6 -->
+                        <div class="gallery-item" data-image="./7.jpeg" data-caption="Sesi Dokumentasi Produk Crave Bite">
+                            <img src="./7.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 7 -->
+                        <div class="gallery-item" data-image="./8.jpeg" data-caption="Pelayanan Penjualan Terbuka & Ramah">
+                            <img src="./8.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 8 -->
+                        <div class="gallery-item" data-image="./9.jpeg" data-caption="Dokumentasi Interaksi dengan Konsumen">
+                            <img src="./9.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 9 -->
+                        <div class="gallery-item" data-image="./10.jpeg" data-caption="Ulasan Positif Langsung dari Pembeli">
+                            <img src="./10.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 10 -->
+                        <div class="gallery-item" data-image="./11.jpeg" data-caption="Kegiatan Promosi Booth Crave Bite">
+                            <img src="./11.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 11 -->
+                        <div class="gallery-item" data-image="./12.jpeg" data-caption="Kunjungan Pelanggan Setia">
+                            <img src="./12.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 12 -->
+                        <div class="gallery-item" data-image="./13.jpeg" data-caption="Keceriaan Bersama Menikmati Crave Bite">
+                            <img src="./13.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 13 -->
+                        <div class="gallery-item" data-image="./14.jpeg" data-caption="Pemesanan Massal Berkualitas Konsisten">
+                            <img src="./14.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slide Item 14 -->
+                        <div class="gallery-item" data-image="./15.jpeg" data-caption="Proses Distribusi Snack Cepat Higienis">
+                            <img src="./15.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-info">
+                                    <h4>Aktivitas Penjualan</h4>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
-
-                <div class="gallery-item" data-image="7.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="7.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="8.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="8.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="9.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="9.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="10.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="10.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="11.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="11.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="12.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="12.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="13.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="13.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="14.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="14.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-item" data-image="15.jpeg" data-caption="Aktivitas Penjualan dan Kepuasan Konsumen">
-                    <img src="15.jpeg" alt="Penjualan Produk" class="gallery-img" loading="lazy">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Aktivitas Penjualan</h4>
-                        </div>
-                    </div>
-                </div>
+                <!-- Dots Pagination -->
+                <div class="slider-dots" id="slider-dots"></div>
             </div>
         </div>
     </section>
@@ -1750,8 +1446,6 @@
         </div>
     </section>
 
-
-
     <!-- KONTAK -->
     <section class="contact" id="kontak">
         <div class="container">
@@ -1805,24 +1499,16 @@
             <div class="footer-grid">
                 <div class="footer-info">
                     <div class="footer-logo">
-                        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="50" cy="50" r="45" fill="#FFE0B2"/>
-                            <path d="M20 50 C20 30, 80 30, 80 50 C80 65, 20 65, 20 50 Z" fill="#4E2A15"/>
-                            <ellipse cx="45" cy="45" rx="15" ry="10" fill="#E68A45"/>
-                            <ellipse cx="58" cy="48" rx="12" ry="8" fill="#E68A45"/>
-                        </svg>
+                        <img class="logo-svg" src="./1.png" alt="Logo Crave Bite">
                         <span class="footer-logo-text">CRAVE <span>BITE</span></span>
                     </div>
                     <p class="footer-tagline">"Sekali Gigit, Nagihnya Nambah!!" Sajian camilan premium terbaik untuk menemani momen santai berharga Anda.</p>
                 </div>
                 
                 <div class="footer-links-wrapper">
-                    <h4 class="footer-links-title">Navigasi Cepat</h4>
                     <ul class="footer-links">
                         <li><a href="#" class="footer-link">Beranda</a></li>
-                        <li><a href="#tentang" class="footer-link">Tentang Kami</a></li>
                         <li><a href="#produk" class="footer-link">Produk</a></li>
-                        <li><a href="#keunggulan" class="footer-link">Keunggulan</a></li>
                         <li><a href="#galeri" class="footer-link">Galeri</a></li>
                         <li><a href="#testimoni" class="footer-link">Testimoni</a></li>
                     </ul>
@@ -1830,10 +1516,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2026 Crave Bite. All rights reserved. Dibuat untuk tugas kuliah promosi branding.</p>
-                <div class="checkerboard-decor" style="max-width: 150px; border-radius: 4px;">
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
+                <p class="footer-copy">&copy; 2026 Crave Bite. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -1902,37 +1585,180 @@
             const trigger = item.querySelector('.faq-trigger');
             const content = item.querySelector('.faq-content');
 
-            trigger.addEventListener('click', () => {
-                const isActive = item.classList.contains('active');
+            if (trigger && content) {
+                trigger.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
 
-                // Close all other open FAQ items
-                faqItems.forEach(otherItem => {
-                    if (otherItem !== item) {
-                        otherItem.classList.remove('active');
-                        otherItem.querySelector('.faq-content').style.maxHeight = null;
+                    // Close all other open FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                            const otherContent = otherItem.querySelector('.faq-content');
+                            if (otherContent) otherContent.style.maxHeight = null;
+                        }
+                    });
+
+                    // Toggle current FAQ
+                    if (isActive) {
+                        item.classList.remove('active');
+                        content.style.maxHeight = null;
+                    } else {
+                        item.classList.add('active');
+                        content.style.maxHeight = content.scrollHeight + 'px';
                     }
                 });
+            }
+        });
 
-                // Toggle current FAQ
-                if (isActive) {
-                    item.classList.remove('active');
-                    content.style.maxHeight = null;
+        // GALLERY CAROUSEL / SLIDER BAR SYSTEM
+        const track = document.getElementById('gallery-track');
+        const items = Array.from(track.children);
+        const prevBtn = document.getElementById('slider-prev');
+        const nextBtn = document.getElementById('slider-next');
+        const dotsContainer = document.getElementById('slider-dots');
+        
+        let currentIndex = 0;
+        let itemsPerView = getItemsPerView();
+        let maxIndex = items.length - itemsPerView;
+
+        function getItemsPerView() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 640) return 2;
+            return 1;
+        }
+
+        // Initialize Pagination Dots
+        function updateDots() {
+            dotsContainer.innerHTML = '';
+            const totalDots = items.length - itemsPerView + 1;
+            
+            for (let i = 0; i < totalDots; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === currentIndex) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    currentIndex = i;
+                    moveSlider();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function moveSlider() {
+            if (currentIndex < 0) currentIndex = 0;
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+            const itemWidth = items[0].getBoundingClientRect().width;
+            const translateAmount = currentIndex * itemWidth;
+            track.style.transform = `translateX(-${translateAmount}px)`;
+            
+            // Update active dot
+            const dots = Array.from(dotsContainer.children);
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
                 } else {
-                    item.classList.add('active');
-                    content.style.maxHeight = content.scrollHeight + 'px';
+                    dot.classList.remove('active');
                 }
             });
+        }
+
+        // Window resize adjustment
+        window.addEventListener('resize', () => {
+            const newItemsPerView = getItemsPerView();
+            if (newItemsPerView !== itemsPerView) {
+                itemsPerView = newItemsPerView;
+                maxIndex = items.length - itemsPerView;
+                if (currentIndex > maxIndex) currentIndex = maxIndex;
+                updateDots();
+            }
+            moveSlider();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+            } else {
+                currentIndex = 0; // Loop back
+            }
+            moveSlider();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                currentIndex = maxIndex; // Loop to end
+            }
+            moveSlider();
+        });
+
+        // Initialize
+        updateDots();
+        moveSlider();
+
+        // TOUCH GESTURE (SWIPE) SUPPORT
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+        let originalTransform = 0;
+
+        const viewport = document.getElementById('gallery-viewport');
+
+        viewport.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            // Get current transform value from style
+            const matrix = window.getComputedStyle(track).transform;
+            if (matrix !== 'none') {
+                originalTransform = parseFloat(matrix.split(',')[4]);
+            } else {
+                originalTransform = 0;
+            }
+            track.style.transition = 'none'; // Disable transition during drag
+        }, { passive: true });
+
+        viewport.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].clientX;
+            const diffX = currentX - startX;
+            track.style.transform = `translateX(${originalTransform + diffX}px)`;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            track.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+            
+            const diffX = currentX - startX;
+            const itemWidth = items[0].getBoundingClientRect().width;
+            
+            // Threshold to trigger page change
+            if (Math.abs(diffX) > 50) {
+                if (diffX < 0 && currentIndex < maxIndex) {
+                    currentIndex++;
+                } else if (diffX > 0 && currentIndex > 0) {
+                    currentIndex--;
+                }
+            }
+            moveSlider();
         });
 
         // GALERI LIGHTBOX FUNCTIONALITY
-        const galleryItems = document.querySelectorAll('.gallery-item');
         const lightbox = document.getElementById('gallery-lightbox');
         const lightboxImg = document.getElementById('lightbox-image-target');
         const lightboxCaption = document.getElementById('lightbox-caption-target');
         const lightboxClose = document.getElementById('lightbox-close-btn');
 
-        galleryItems.forEach(item => {
-            item.addEventListener('click', () => {
+        // Prevent Lightbox opening if user is only dragging/swiping
+        let dragThreshold = false;
+        viewport.addEventListener('touchstart', () => dragThreshold = false);
+        viewport.addEventListener('touchmove', () => dragThreshold = true);
+
+        items.forEach(item => {
+            item.addEventListener('click', (e) => {
+                if (dragThreshold) return; // Ignore clicks if dragging was active
+
                 const fullImageSrc = item.getAttribute('data-image');
                 const captionText = item.getAttribute('data-caption');
 
@@ -1966,4 +1792,4 @@
         });
     </script>
 </body>
-</html>
+</html> 
